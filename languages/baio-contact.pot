@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEditor.com\n"
+"Project-Id-Version: BAIO\n"
+"Language: en\n"
+
+#: 
+msgid "Import or Export"
+msgstr ""
+
+#: 
+msgid "You can use this section to import or export your BAIO Contact Data"
+msgstr ""
+
+#: 
+msgid "Import JSON File"
+msgstr ""
+
+#: 
+msgid "PROCEED WITH CAUTION! This action will ERASE all the current data."
+msgstr ""
+
+#: 
+msgid "Export as JSON File"
+msgstr ""
+
+#: 
+msgid "Items"
+msgstr ""
+
+#: 
+msgid "Settings"
+msgstr ""
+
+#: 
+msgid "Export Data"
+msgstr ""
+
+#: 
+msgid "No Agents"
+msgstr ""
+
+#: 
+msgid "Add Agent"
+msgstr ""
+
+#: 
+msgid "Add Item"
+msgstr ""
+
+#: 
+msgid "Import Sample Items"
+msgstr ""
+
+#: 
+msgid "Select to Add Item"
+msgstr ""
+
+#: 
+msgid "Add BAIO Item"
+msgstr ""
+
+#: 
+msgid "Add Contact Form 7"
+msgstr ""
+
+#: 
+msgid "Add Shortcode"
+msgstr ""
+
+#: 
+msgid "Add Live Chat"
+msgstr ""
+
+#: 
+msgid "New Item"
+msgstr ""
+
+#: 
+msgid "Title"
+msgstr ""
+
+#: 
+msgid "Icon"
+msgstr ""
+
+#: 
+msgid "Color"
+msgstr ""
+
+#: 
+msgid "URL"
+msgstr ""
+
+#: 
+msgid "If you're going to add Agents"
+msgstr ""
+
+#: 
+msgid "Contact Form 7"
+msgstr ""
+
+#: 
+msgid "Shortcode"
+msgstr ""
+
+#: 
+msgid "Only Shortcodes. Don't add any other type of Code"
+msgstr ""
+
+#: 
+msgid "Integration"
+msgstr ""
+
+#: 
+msgid "Select Integration Platform"
+msgstr ""
+
+#: 
+msgid "Messenger"
+msgstr ""
+
+#: 
+msgid "Tawk.to"
+msgstr ""
+
+#: 
+msgid "Zendesk - Zopim"
+msgstr ""
+
+#: 
+msgid "Crisp"
+msgstr ""
+
+#: 
+msgid "Tidio"
+msgstr ""
+
+#: 
+msgid "Page ID"
+msgstr ""
+
+#: 
+msgid "Click here"
+msgstr ""
+
+#: 
+msgid "to know how to setup Facebook Messenger"
+msgstr ""
+
+#: 
+msgid "Widget ID / Property ID"
+msgstr ""
+
+#: 
+msgid "to know how to setup Tawk.to Live Chat"
+msgstr ""
+
+#: 
+msgid "Widget ID"
+msgstr ""
+
+#: 
+msgid "to know how to setup Zendesk - Zopim Live Chat"
+msgstr ""
+
+#: 
+msgid "Enter your full widget code here to extract Widget ID"
+msgstr ""
+
+#: 
+msgid "Invalid Widget Code"
+msgstr ""
+
+#: 
+msgid "to know how to setup Crisp Live Chat"
+msgstr ""
+
+#: 
+msgid "to know how to setup Tidio Live Chat"
+msgstr ""
+
+#: 
+msgid "Close"
+msgstr ""
+
+#: 
+msgid "Name"
+msgstr ""
+
+#: 
+msgid "Avatar"
+msgstr ""
+
+#: 
+msgid "Upload"
+msgstr ""
+
+#: 
+msgid "Availability"
+msgstr ""
+
+#: 
+msgid "Start Time"
+msgstr ""
+
+#: 
+msgid "End Time"
+msgstr ""
+
+#: 
+msgid "Timezone"
+msgstr ""
+
+#: 
+msgid "Delete"
+msgstr ""
+
+#: 
+msgid "Appearance"
+msgstr ""
+
+#: 
+msgid "You can tweak the settings here to change the look and feel of BAIO Contact."
+msgstr ""
+
+#: 
+msgid "Orientation"
+msgstr ""
+
+#: 
+msgid "Vertical"
+msgstr ""
+
+#: 
+msgid "Horizontal"
+msgstr ""
+
+#: 
+msgid "Disable Animation"
+msgstr ""
+
+#: 
+msgid "Auto Popup"
+msgstr ""
+
+#: 
+msgid "seconds"
+msgstr ""
+
+#: 
+msgid "You can enable the auto-popup of List of all Contact Options after X seconds. Keep it 0 to disable it."
+msgstr ""
+
+#: 
+msgid "Text Color"
+msgstr ""
+
+#: 
+msgid "This is the text color shown in contact widget"
+msgstr ""
+
+#: 
+msgid "Background Color"
+msgstr ""
+
+#: 
+msgid "This is the background color where all the items and agents are shown"
+msgstr ""
+
+#: 
+msgid "Show Box Shadow"
+msgstr ""
+
+#: 
+msgid "Border"
+msgstr ""
+
+#: 
+msgid "Show Border"
+msgstr ""
+
+#: 
+msgid "Adds a border to items and BAIO Contact"
+msgstr ""
+
+#: 
+msgid "Border Color"
+msgstr ""
+
+#: 
+msgid "Border Radius"
+msgstr ""
+
+#: 
+msgid "px"
+msgstr ""
+
+#: 
+msgid "Title and Name"
+msgstr ""
+
+#: 
+msgid "Hide Text"
+msgstr ""
+
+#: 
+msgid "If enabled both Item Title and Agent Name will be hidden"
+msgstr ""
+
+#: 
+msgid "Position"
+msgstr ""
+
+#: 
+msgid "Bottom Left"
+msgstr ""
+
+#: 
+msgid "Bottom Right"
+msgstr ""
+
+#: 
+msgid "You can change the position of the BAIO Contact button"
+msgstr ""
+
+#: 
+msgid "Prompt Memo"
+msgstr ""
+
+#: 
+msgid "New"
+msgstr ""
+
+#: 
+msgid "Add"
+msgstr ""
+
+#: 
+msgid "You can add Prompt Messages that will be shown to your site visitor just like someone is typing"
+msgstr ""
+
+#: 
+msgid "Start Delay"
+msgstr ""
+
+#: 
+msgid "You can add a start delay where the prompt memo will start showing after X seconds"
+msgstr ""
+
+#: 
+msgid "Message Delay"
+msgstr ""
+
+#: 
+msgid "This will be the duration between the multiple messages"
+msgstr ""
+
+#: 
+msgid "Disable Prompt Memo once BAIO  is opened"
+msgstr ""
+
+#: 
+msgid "Button Icon"
+msgstr ""
+
+#: 
+msgid "This is the icon which will be shown the trigger button"
+msgstr ""
+
+#: 
+msgid "You can set the button icon color"
+msgstr ""
+
+#: 
+msgid "Button Color"
+msgstr ""
+
+#: 
+msgid "This is the color of the trigger button"
+msgstr ""
+
+#: 
+msgid "Show Button Box Shadow"
+msgstr ""
+
+#: 
+msgid "Agents"
+msgstr ""
+
+#: 
+msgid "Hide NOT Available Agents"
+msgstr ""
+
+#: 
+msgid "Show DOT Status in Avatar"
+msgstr ""
+
+#: 
+msgid "Enable Rounded Avatars"
+msgstr ""
+
+#: 
+msgid "Single Item"
+msgstr ""
+
+#: 
+msgid "Enable Single Item ONLY"
+msgstr ""
+
+#: 
+msgid "If this option is enabled then only the first item of the list will be shown with relevant details"
+msgstr ""
+
+#: 
+msgid "Clear All Data"
+msgstr ""
+
+#: 
+msgid "Clear All Data at Uninstall"
+msgstr ""
+
+#: 
+msgctxt " all the BAIO Contact Data including Items and Settings related to it will be DELETED from your website."
+msgid "If this option is enabled"
+msgstr ""
+
+#: 
+msgid "Import / Export"
+msgstr ""
+
+#: 
+msgid "Instructions"
+msgstr ""
+
+#: 
+msgid "Back"
+msgstr ""
+
+#: 
+msgid "Agents"
+msgstr ""
+
+#: 
+msgid "Button Color"
+msgstr ""
+
+#: 
+msgid "If this option is enabled"
+msgstr ""
+
+#: 
+msgid "Show DOT Status in Avatar"
+msgstr ""
