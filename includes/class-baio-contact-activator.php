@@ -3,7 +3,7 @@
 /**
  * Fired during plugin activation
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -31,7 +31,9 @@ class Baio_Contact_Activator {
 	 */
 	public static function activate() {
 		$role = get_role( 'administrator' );
-		$role->add_cap( 'baio_contact' );
+		if ( $role ) {
+			$role->add_cap( 'baio_contact' );
+		}
 	}
 
 }

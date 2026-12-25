@@ -3,7 +3,7 @@
 /**
  * The public-facing functionality of the plugin.
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -54,26 +54,27 @@ class Baio_Contact_Public {
 	}
 
 	/**
+	 * Plugin root URL, independent of the installed folder name.
+	 *
+	 * @since 3.2.0
+	 * @return string
+	 */
+	private function plugin_url() {
+		if (defined('BAIO_CONTACT_PLUGIN_URL')) {
+			return BAIO_CONTACT_PLUGIN_URL;
+		}
+		return plugin_dir_url(dirname(__FILE__));
+	}
+
+	/**
 	 * Register the stylesheets for the public-facing side of the site.
 	 *
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Baio_Contact_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Baio_Contact_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		wp_enqueue_style('animate.css', plugin_dir_url(dirname(__FILE__)) . 'vendor/animate/animate.min.css', array(), $this->version, 'all');
-		wp_enqueue_style('fontawesome-free', plugin_dir_url(dirname(__FILE__)) . 'vendor/fontawesome-free/all.min.css', array(), $this->version, 'all');
+		wp_enqueue_style('animate.css', $this->plugin_url() . 'vendor/animate/animate.min.css', array(), $this->version, 'all');
+		wp_enqueue_style('fontawesome-free', $this->plugin_url() . 'vendor/fontawesome-free/all.min.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/baio-contact-public.css', array(), $this->version, 'all');
 	}
 
@@ -84,19 +85,7 @@ class Baio_Contact_Public {
 	 */
 	public function enqueue_scripts() {
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Baio_Contact_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Baio_Contact_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . '/js/baio-contact-public.min.js', array(), $this->version, false);
+		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/baio-contact-public.min.js', array(), $this->version, false);
 	}
 
 	public function load_baio() {
@@ -104,11 +93,14 @@ class Baio_Contact_Public {
 		global $wp;
 
 		$items = get_option($this->plugin_name . '-items');
-		//Remove Below 3 Lines in v2.0
-		if (!is_array($items)) {
+		// Older versions stored items as a JSON string. Keep decoding for compatibility.
+		if (is_string($items) && $items !== '') {
 			$items = json_decode($items);
 		}
-		if ($items == null) {
+		if (is_object($items)) {
+			$items = array_values((array) $items);
+		}
+		if (!is_array($items) || $items === null) {
 			$items = array();
 		}
 		$settings = get_option($this->plugin_name . '-settings');
@@ -156,20 +148,25 @@ class Baio_Contact_Public {
 			}
 		}
 
+		if (!is_array($settings['prompt_memo'])) {
+			$settings['prompt_memo'] = array();
+		}
+
 		$hide_baio_urls = [];
-		foreach (explode("\n", $settings['hide_baio_urls']) as $url) {
+		foreach (explode("\n", (string) $settings['hide_baio_urls']) as $url) {
 			$url = trim($url);
 			$url = trim($url, '/');
 			if ($url) {
 				array_push($hide_baio_urls, $url);
 			}
 		}
-		if (in_array(home_url($wp->request), $hide_baio_urls)) {
+		$request_path = isset($wp->request) ? $wp->request : '';
+		if (in_array(home_url($request_path), $hide_baio_urls)) {
 			return '';
 		}
 
 		$show_baio_urls = [];
-		foreach (explode("\n", $settings['show_baio_urls']) as $url) {
+		foreach (explode("\n", (string) $settings['show_baio_urls']) as $url) {
 			$url = trim($url);
 			$url = trim($url, '/');
 			if ($url) {
@@ -177,38 +174,38 @@ class Baio_Contact_Public {
 			}
 		}
 		if (count($show_baio_urls) > 0) {
-			if (!in_array(home_url($wp->request), $show_baio_urls)) {
+			if (!in_array(home_url($request_path), $show_baio_urls)) {
 				return '';
 			}
 		}
 
 		$baio_contact_floating_classes = '';
 		$baio_contact_prompt_memo_classes = '';
-		if (esc_attr($settings['show_dot_status'])) {
+		if (!empty($settings['show_dot_status'])) {
 			$baio_contact_floating_classes .= ' baio-contact-show-dot-status';
 		}
-		if (esc_attr($settings['orientation'] == 'h')) {
+		if ($settings['orientation'] == 'h') {
 			$baio_contact_floating_classes .= ' baio-contact-inline';
 		}
-		if (esc_attr($settings['border'])) {
+		if (!empty($settings['border'])) {
 			$baio_contact_floating_classes .= ' baio-contact-bordered';
 		}
-		if (esc_attr($settings['box_shadow'])) {
+		if (!empty($settings['box_shadow'])) {
 			$baio_contact_floating_classes .= ' baio-contact-box-shadow';
 			$baio_contact_prompt_memo_classes .= ' baio-contact-box-shadow';
 		}
-		if (esc_attr($settings['hide_not_available_agents'])) {
+		if (!empty($settings['hide_not_available_agents'])) {
 			$baio_contact_floating_classes .= ' baio-contact-hide-not-available-agent';
 		}
-		if (esc_attr($settings['hide_text'])) {
+		if (!empty($settings['hide_text'])) {
 			$baio_contact_floating_classes .= ' baio-contact-no-text';
 		}
-		if (esc_attr($settings['rounded_avatar'])) {
+		if (!empty($settings['rounded_avatar'])) {
 			$baio_contact_floating_classes .= ' baio-contact-rounded-avatar';
 		}
 
 		$baio_contact_trigger_classes = '';
-		if (esc_attr($settings['button_box_shadow'])) {
+		if (!empty($settings['button_box_shadow'])) {
 			$baio_contact_trigger_classes .= ' baio-contact-box-shadow';
 		}
 
@@ -237,7 +234,7 @@ class Baio_Contact_Public {
 		.baio-contact-parent .baio-contact-trigger .baio-prompt-memo ul li { color: " . esc_attr($settings['text_color']) . " }
 		";
 
-		if (esc_attr($settings['position']) == 'bl') {
+		if ($settings['position'] == 'bl') {
 			$baio_custom_css .= '
 			.baio-contact-parent { transform-origin: bottom left; }
 			.baio-contact-parent .baio-contact-trigger { left: ' . esc_attr($settings['offset_x']) . 'px; }

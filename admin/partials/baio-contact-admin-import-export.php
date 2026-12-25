@@ -3,7 +3,7 @@
 /**
  * Brayne All in One Contact Import/Export Page
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -15,7 +15,13 @@ if (!is_array($settings)) {
     $settings = array();
 }
 $items = get_option($this->plugin_name . '-items');
-if ($items == null) {
+if (is_string($items) && $items !== '') {
+    $items = json_decode($items);
+}
+if (is_object($items)) {
+    $items = array_values((array) $items);
+}
+if ($items == null || !is_array($items)) {
     $items = array();
 }
 ?>
@@ -61,5 +67,5 @@ if ($items == null) {
         </div>
     </div>
 </div>
-<span id="data_items" class="d-none"><?php _e(htmlspecialchars(json_encode($items), ENT_QUOTES, 'UTF-8')); ?></span>
-<span id="data_settings" class="d-none"><?php _e(htmlspecialchars(json_encode($settings), ENT_QUOTES, 'UTF-8')); ?></span>
+<span id="data_items" class="d-none"><?php echo esc_html(wp_json_encode($items)); ?></span>
+<span id="data_settings" class="d-none"><?php echo esc_html(wp_json_encode($settings)); ?></span>

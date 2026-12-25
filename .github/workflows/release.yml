@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release-zip:
+    name: Build baio-contact.zip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build plugin zip
+        run: bash bin/build-zip.sh
+
+      - name: Verify zip layout
+        run: |
+          unzip -l baio-contact.zip
+          unzip -l baio-contact.zip | grep -q "baio-contact/baio-contact.php"
+          if unzip -l baio-contact.zip | grep -E "(^|/)(\.git|\.github|\.gitignore|README\.md)(/|$)"; then
+            echo "Zip contains excluded files"
+            exit 1
+          fi
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baio-contact
+          path: baio-contact.zip
+
+      - name: Attach zip to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: baio-contact.zip
+          generate_release_notes: true

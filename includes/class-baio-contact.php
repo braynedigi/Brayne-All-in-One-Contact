@@ -6,7 +6,7 @@
  * A class definition that includes attributes and functions used across both the
  * public-facing side of the site and the admin area.
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -165,9 +165,10 @@ class Baio_Contact {
 		
 		$this->loader->add_filter( 'clean_url', $plugin_admin, 'add_defer' );
 
-	$this->loader->add_action( 'admin_init', $plugin_admin, 'save_baio_contact_settings');
-	$this->loader->add_action( 'wp_ajax_save_baio_contact_items', $plugin_admin, 'save_baio_contact_items');
-	$this->loader->add_action( 'admin_init', $plugin_admin, 'import_baio_contact_data');
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'save_baio_contact_settings');
+		$this->loader->add_filter( 'option_page_capability_baio-contact', $plugin_admin, 'settings_capability' );
+		$this->loader->add_action( 'wp_ajax_save_baio_contact_items', $plugin_admin, 'save_baio_contact_items');
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'import_baio_contact_data');
 
 	}
 
