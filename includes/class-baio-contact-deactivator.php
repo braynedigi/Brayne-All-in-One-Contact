@@ -3,7 +3,7 @@
 /**
  * Fired during plugin deactivation
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -31,7 +31,9 @@ class Baio_Contact_Deactivator {
 	 */
 	public static function deactivate() {
 		$role = get_role( 'administrator' );
-		$role->remove_cap( 'baio_contact' );
+		if ( $role ) {
+			$role->remove_cap( 'baio_contact' );
+		}
 	}
 
 }

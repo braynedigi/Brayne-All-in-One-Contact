@@ -8,17 +8,20 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              https://braynedigital.com
+ * @link              https://braynesmartsolutions.com
  * @since             1.0.0
  * @package           Baio_Contact
  *
  * @wordpress-plugin
  * Plugin Name:       Brayne All in One Contact
- * Plugin URI:        https://braynedigital.com
- * Description:       The All-in-One Contact is a simple yet super usefull plugin which allows you to add multiple contact option for your end users
- * Version:           3.1.1
+ * Plugin URI:        https://braynesmartsolutions.com
+ * Description:       The All-in-One Contact is a simple yet super useful plugin which allows you to add multiple contact options for your end users
+ * Version:           3.2.0
+ * Requires at least: 5.8
+ * Requires PHP:      7.4
+ * Tested up to:      6.8.1
  * Author:            Isaac Ameyaw
- * Author URI:        https://isaacameyaw.com
+ * Author URI:        https://braynesmartsolutions.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       baio-contact
@@ -35,7 +38,17 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('BAIO_CONTACT_VERSION', '3.1.1');
+define('BAIO_CONTACT_VERSION', '3.2.0');
+
+/**
+ * Absolute path to the plugin directory.
+ */
+define('BAIO_CONTACT_PLUGIN_DIR', plugin_dir_path(__FILE__));
+
+/**
+ * URL to the plugin directory. Works regardless of the installed folder name.
+ */
+define('BAIO_CONTACT_PLUGIN_URL', plugin_dir_url(__FILE__));
 
 /**
  * The code that runs during plugin activation.

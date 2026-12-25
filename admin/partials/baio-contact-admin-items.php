@@ -3,7 +3,7 @@
 /**
  * Brayne All in One Contact Items Page
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -11,20 +11,24 @@
  */
 
 $items = get_option($this->plugin_name . '-items');
-//Remove Below 3 Lines in v2.0
-if (!is_array($items)) {
+// Older versions stored items as a JSON string. Keep decoding for compatibility.
+if (is_string($items) && $items !== '') {
     $items = json_decode($items);
 }
+if (is_object($items)) {
+    $items = array_values((array) $items);
+}
 $cf7s = get_posts(array('post_type' => 'wpcf7_contact_form'));
-if ($items == null) {
+if ($items == null || !is_array($items)) {
     $items = array();
 }
 $days = array('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun');
+$baio_plugin_url = untrailingslashit($this->plugin_url());
 ?>
 <div class="baio-contact-preloader">
     <i class="fas fa-sync-alt fa-spin"></i>
 </div>
-<div id="baio-contact-items" class="d-none"><?php _e(json_encode($items)) ?></div>
+<div id="baio-contact-items" class="d-none"><?php echo wp_json_encode($items); ?></div>
 <div class="baio-contact baio-contact-body">
     <div class="row baio-contact-items" id="sortable">
         <?php foreach ($items as $item_id => $item) { ?>
@@ -35,13 +39,13 @@ $days = array('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun');
                             <?php if (isset($item->integration)) { ?>
                                 <div class="baio-contact-item-icon">
                                     <?php if ($item->integration->type == 'zendesk') { ?>
-                                        <?php if (strpos($item->integration->widget_id, '-')) { ?>
-                                            <img src="<?php echo plugins_url($this->plugin_name) ?>/admin/images/zendesk-logo.png" alt="live-integration-logo">
+                                        <?php if (strpos((string) (isset($item->integration->widget_id) ? $item->integration->widget_id : ''), '-') !== false) { ?>
+                                            <img src="<?php echo esc_url($baio_plugin_url . '/admin/images/zendesk-logo.png'); ?>" alt="live-integration-logo">
                                         <?php } else { ?>
-                                            <img src="<?php echo plugins_url($this->plugin_name) ?>/admin/images/zopim-logo.png" alt="live-integration-logo">
+                                            <img src="<?php echo esc_url($baio_plugin_url . '/admin/images/zopim-logo.png'); ?>" alt="live-integration-logo">
                                         <?php } ?>
                                     <?php } else { ?>
-                                        <img src="<?php echo plugins_url($this->plugin_name) ?>/admin/images/<?php esc_attr_e($item->integration->type) ?>-logo.png" alt="live-integration-logo">
+                                        <img src="<?php echo esc_url($baio_plugin_url . '/admin/images/' . sanitize_file_name($item->integration->type) . '-logo.png'); ?>" alt="live-integration-logo">
                                     <?php } ?>
                                 </div>
                             <?php } else { ?>
@@ -54,7 +58,7 @@ $days = array('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun');
                             </div>
                         </div>
                         <div class="baio-contact-item-actions">
-                            <div class="baio-contact-item-action baio-contact-item-action-edit text-success hvr-bob" data-type="<?php echo (isset($item->agents)) ? 'baio' : (isset($item->form) ? 'cf7' : (isset($item->shortcode) ? 'sc' : 'integration')) ?>" data-id="<?php esc_attr_e($item_id) ?>">
+                            <div class="baio-contact-item-action baio-contact-item-action-edit text-success hvr-bob" data-type="<?php echo esc_attr((isset($item->agents)) ? 'baio' : (isset($item->form) ? 'cf7' : (isset($item->shortcode) ? 'sc' : 'integration'))); ?>" data-id="<?php echo esc_attr($item_id); ?>">
                                 <i class="fas fa-edit"></i>
                             </div>
                             <div class="baio-contact-item-action baio-contact-item-action-delete text-danger hvr-bob" data-id="<?php esc_attr_e($item_id) ?>">
@@ -402,5 +406,5 @@ $days = array('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun');
 <input type="button" class="d-none" value="Save" id="baio-contact-save-items">
 
 <script>
-    window.BAIO_CONTACT_PLUGIN_URL = "<?php echo plugins_url($this->plugin_name) ?>"
+    window.BAIO_CONTACT_PLUGIN_URL = <?php echo wp_json_encode($baio_plugin_url); ?>;
 </script>

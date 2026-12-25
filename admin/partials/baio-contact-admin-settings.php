@@ -3,7 +3,7 @@
 /**
  * Brayne All in One Contact Settings Page
  *
- * @link       https://braynedigital.com
+ * @link       https://braynesmartsolutions.com
  * @since      1.0.0
  *
  * @package    Baio_Contact
@@ -63,7 +63,11 @@ foreach ($default_settings as $key => $value) {
         </div>
         <div class="baio-contact-fields">
             <form action="options.php" method="post">
-                <?php wp_nonce_field('baio-contact-settings') ?>
+                <?php
+                // Settings API nonce only. A second custom nonce would collide with
+                // the _wpnonce field that settings_fields() prints.
+                settings_fields($this->plugin_name);
+                ?>
                 <div class="baio-contact-field">
                     <div class="baio-contact-field-label">
                         <label for="helptext" class="mb-0"><?php _e('Helptext') ?></label>
@@ -386,7 +390,7 @@ foreach ($default_settings as $key => $value) {
                         <label for="hide_baio_urls" class="mb-0"><?php _e('Hide on Specific URLs') ?></label>
                     </div>
                     <div class="baio-contact-field-input">
-                        <textarea name="hide_baio_urls" id="hide_baio_urls" rows="5"><?php esc_attr_e($settings['hide_baio_urls']) ?></textarea>
+                        <textarea name="hide_baio_urls" id="hide_baio_urls" rows="5"><?php echo esc_textarea($settings['hide_baio_urls']); ?></textarea>
                         <p class="baio-field-description baio-h-italic-text baio-h-dim-text">
                             <?php _e('Add one URL every line. BAIO Contact widget will be disabled on all the above URLs of your website.') ?>
                         </p>
@@ -397,7 +401,7 @@ foreach ($default_settings as $key => $value) {
                         <label for="show_baio_urls" class="mb-0"><?php _e('Show only on Specific URLs') ?></label>
                     </div>
                     <div class="baio-contact-field-input">
-                        <textarea name="show_baio_urls" id="show_baio_urls" rows="5"><?php esc_attr_e($settings['show_baio_urls']) ?></textarea>
+                        <textarea name="show_baio_urls" id="show_baio_urls" rows="5"><?php echo esc_textarea($settings['show_baio_urls']); ?></textarea>
                         <p class="baio-field-description baio-h-italic-text baio-h-dim-text">
                             <?php _e('Keep it blank to show it on whole website, if you add any link here, it will only show on that specific URL.') ?>
                         </p>
@@ -419,7 +423,6 @@ foreach ($default_settings as $key => $value) {
                 </div>
                 <div class="baio-contact-field">
                     <?php
-                    settings_fields($this->plugin_name);
                     do_settings_sections($this->plugin_name);
                     submit_button(esc_html__('Save Settings', $this->plugin_name), 'primary', 'settings', TRUE);
                     ?>
